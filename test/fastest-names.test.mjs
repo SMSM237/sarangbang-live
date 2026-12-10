@@ -1,0 +1,26 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {RoomState} from '../backend/core.mjs';
+test('fastest three use first accepted response per participant, per question',async()=>{
+  const db=new Map();
+  const room=new RoomState({get:k=>structuredClone(db.get(k)),put:v=>Object.entries(v).forEach(([k,x])=>db.set(k,structuredClone(x))),delete:k=>db.delete(k),list:({prefix})=>new Map([...db].filter(([k])=>k.startsWith(prefix)))},()=>{},()=>1795564800000);
+  const q=crypto.randomUUID(),p=crypto.randomUUID(),questions=[{id:q,type:'chat',prompt:'자유',options:[]},{id:p,type:'poll',prompt:'투표',options:['하나','둘']}];
+  await room.perform('create',{title:'순위 검증',code:'TEST2345',creationId:crypto.randomUUID(),rememberMinutes:60,questions,anonymousAnswers:true});
+  const names=['이전 참가자','다온','나래','다온','네 번째'];
+  const members=await Promise.all(names.map(name=>room.perform('join',{name})));
+  const rid=(await room.perform('command',{operation:'start'})).round.id;
+  const body=(id,i)=>({roundId:rid,questionId:id,token:members[i].token});
+  const cmd=(op,id)=>room.perform('command',{roundId:rid,questionId:id,operation:op});
+  const chat=(i,id=crypto.randomUUID())=>room.perform('chat',{...body(q,i),id,text:'할 일을 정리했어요.'});
+  await cmd('open',q);await chat(0);
+  await room.perform('settings',{showFastestNames:true});
+  const repeat=crypto.randomUUID();await chat(1,repeat);await chat(1,repeat);await chat(1);await chat(2);await chat(3);await chat(4);
+  let v=await room.perform('view');assert.deepEqual(v.fastestNames,['다온','나래','다온']);
+  assert(!v.messages.some(m=>'name' in m||'guestId' in m));assert(!JSON.stringify(v).includes('이전 참가자')&&!JSON.stringify(v).includes('네 번째'));
+  await cmd('open',p);assert.deepEqual((await room.perform('view')).fastestNames,[]);
+  const vote=(i,choice)=>room.perform('vote',{...body(p,i),choice,shareName:true});
+  await vote(4,0);await vote(4,1);await vote(2,1);await vote(1,0);await vote(0,0);
+  v=await room.perform('view');assert.deepEqual(v.fastestNames,['네 번째','나래','다온']);assert.equal(v.optionNames,null);assert.equal(v.results,null);assert.equal(v.optionInks,null);
+  await cmd('close',p);await cmd('reveal',p);v=await room.perform('view');assert.deepEqual(v.fastestNames,['네 번째','나래','다온']);assert.deepEqual(v.results,[2,2]);assert.equal(v.optionNames,null);
+  await cmd('end',p);assert.deepEqual((await room.perform('view')).fastestNames,[]);
+});

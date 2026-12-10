@@ -1,0 +1,20 @@
+{
+  "main_module": "worker.mjs",
+  "compatibility_date": "2026-11-25",
+  "migrations": {
+    "new_tag": "v1",
+    "new_sqlite_classes": ["PresentationRoom"]
+  },
+  "bindings": [
+    {
+      "type": "durable_object_namespace",
+      "name": "ROOMS",
+      "class_name": "PresentationRoom"
+    },
+    {
+      "type": "plain_text",
+      "name": "ALLOWED_ORIGINS",
+      "text": "https://sarangbang-live-psi.vercel.app"
+    }
+  ]
+}

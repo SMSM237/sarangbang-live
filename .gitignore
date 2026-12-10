@@ -1,0 +1,7 @@
+.data/
+.env*
+.dev.vars*
+.vercel/
+work/
+dist/
+__pycache__/

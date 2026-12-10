@@ -1,0 +1,12 @@
+{
+  "name": "sarangbang-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node backend/local.mjs",
+    "test": "node --test test/room.test.mjs test/fastest-names.test.mjs test/timed-quiz.test.mjs",
+    "package:vercel": "node scripts/package-vercel.mjs"
+  }
+}
