@@ -1,8 +1,12 @@
 # 사랑방
 
-PowerPoint 발표에서 같은 QR로 자유 답변과 투표, 정답형 객관식을 진행하는 도구입니다. 질문은 발표별로 저장하고, 응답과 순위는 회차별로 보관합니다.
+PowerPoint 발표 중 같은 QR로 자유 답변, 투표, 정답형 퀴즈를 진행합니다. 참가자는 휴대폰으로 응답하고, 발표자는 원하는 시점에 답변과 순위를 슬라이드에 띄울 수 있습니다.
 
-[사랑방 운영 사이트](https://sarangbang-live-psi.vercel.app) · [관리자 화면](https://sarangbang-live-psi.vercel.app/host)
+<img src="docs/examples/poll.webp" alt="워크숍 가상 참가자 네 명의 투표를 집계한 1표·2표·1표 예시" width="820">
+
+*가상 참가자 네 명이 제출한 투표를 사랑방 서버로 집계한 결과 예시입니다. 발표자가 결과를 공개하면 참가자에게 선택지별 집계가 표시됩니다.*
+
+[사랑방 열기](https://sarangbang-live-psi.vercel.app) · [발표자 화면](https://sarangbang-live-psi.vercel.app/host)
 
 ## 발표 준비
 
@@ -63,3 +67,7 @@ python -X utf8 test/qr-check.py
 ~~~
 
 QR 확인에는 Python의 qrcode와 OpenCV가 필요합니다. 웹폰트는 Wanted Sans의 일부 글리프를 포함하며 라이선스는 `site/assets/OFL.txt`에 있습니다.
+
+## 개발자와 라이선스
+
+개발자 **SMSM** · Copyright © 2026 SMSM. SMSM이 작성한 코드와 문서는 [MIT 라이선스](LICENSE)로 배포합니다. 소프트웨어의 사본이나 중요한 부분을 배포할 때는 저작권 고지와 라이선스 전문을 포함해 주세요. Wanted Sans는 [SIL Open Font License 1.1](site/assets/OFL.txt)을 따릅니다.

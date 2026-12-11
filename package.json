@@ -1,6 +1,8 @@
 {
   "name": "sarangbang-live",
   "version": "1.0.0",
+  "author": "SMSM",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": { "node": ">=24" },
